@@ -1,4 +1,15 @@
 //! Chapter 13: MapReduce (Word Count)
+//!
+//! The functions in this file count words in in-memory texts. The submodules
+//! port the book's two sample applications: matrix multiplication and the
+//! distributed word count.
+
+pub mod matmul;
+pub mod protocol;
+pub mod scheduler;
+pub mod server;
+pub mod wordcount_seq;
+pub mod worker;
 
 use rayon::prelude::*;
 use std::collections::HashMap;
