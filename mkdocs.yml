@@ -43,7 +43,7 @@ markdown_extensions:
       format: svg
 
 extra_javascript:
-  - https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js
+  - https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.min.js
   - docs/assets/js/extra.js
 
 extra:
@@ -68,6 +68,12 @@ nav:
       - Part VI - ノンブロッキング I/O: all/part-6-ch10-11-nonblocking-io.md
       - Part VII - 非同期プログラミング: all/part-7-ch12-async.md
       - Part VIII - 分散並列処理: all/part-8-ch13-mapreduce.md
+  - 並行処理アプリケーション:
+      - 概要: application/index.md
+      - Part I - 設計: application/part-1.md
+      - Part II - 行列の乗算: application/part-2.md
+      - Part III - 分散ワードカウント: application/part-3.md
+      - Part IV - 総合評価: application/part-4.md
   - Python:
       - 概要: python/index.md
       - Part I - 並行処理の基礎: python/part-1.md

@@ -11,6 +11,7 @@ Python、Java、C#、Scala、F#、Rust、Haskell、Clojure で学ぶ並行処理
 - 並行処理の基本概念を理解する
 - 各言語の並行処理機能を比較学習する
 - 実際のコードを通じて並行処理パターンを習得する
+- 2 つのアプリケーションを Python・Scala・Rust で設計・実装し、比較する（[記事](docs/article/application/index.md)）
 
 ### 対応言語
 
