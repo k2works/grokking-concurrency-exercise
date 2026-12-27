@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.3">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -55,7 +55,7 @@
     
       <link rel="stylesheet" href="../../docs/mkdocs/assets/css/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -3440,13 +3440,13 @@
 <h2 id="vs">ブロッキング vs ノンブロッキング<a class="headerlink" href="#vs" title="Permanent link">&para;</a></h2>
 <h3 id="io">ブロッキング I/O<a class="headerlink" href="#io" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="c1">-- スレッドは I/O 完了まで待機</span>
-<span class="nf">content</span><span class="w"> </span><span class="ow">&lt;-</span><span class="w"> </span><span class="n">readFile</span><span class="w"> </span><span class="s">&quot;file.txt&quot;</span>
+<span class="nf">content</span><span class="w"> </span><span class="ow">&lt;-</span><span class="w"> </span><span class="n">readFile</span><span class="w"> </span><span class="s">"file.txt"</span>
 </code></pre></div>
 <h3 id="io-async">ノンブロッキング I/O (async)<a class="headerlink" href="#io-async" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="kr">import</span><span class="w"> </span><span class="nn">Control.Concurrent.Async</span>
 
 <span class="c1">-- バックグラウンドで実行</span>
-<span class="nf">handle</span><span class="w"> </span><span class="ow">&lt;-</span><span class="w"> </span><span class="n">async</span><span class="w"> </span><span class="o">$</span><span class="w"> </span><span class="n">readFile</span><span class="w"> </span><span class="s">&quot;file.txt&quot;</span>
+<span class="nf">handle</span><span class="w"> </span><span class="ow">&lt;-</span><span class="w"> </span><span class="n">async</span><span class="w"> </span><span class="o">$</span><span class="w"> </span><span class="n">readFile</span><span class="w"> </span><span class="s">"file.txt"</span>
 <span class="c1">-- 他の処理を実行</span>
 <span class="nf">doSomethingElse</span>
 <span class="c1">-- 結果を取得</span>
@@ -3459,12 +3459,12 @@
 <span class="nf">fetchData</span><span class="w"> </span><span class="ow">::</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="kt">IO</span><span class="w"> </span><span class="kt">String</span>
 <span class="nf">fetchData</span><span class="w"> </span><span class="n">url</span><span class="w"> </span><span class="ow">=</span><span class="w"> </span><span class="kr">do</span>
 <span class="w">    </span><span class="n">threadDelay</span><span class="w"> </span><span class="mi">1000000</span><span class="w">  </span><span class="c1">-- 1秒待機</span>
-<span class="w">    </span><span class="n">return</span><span class="w"> </span><span class="o">$</span><span class="w"> </span><span class="s">&quot;Data from &quot;</span><span class="w"> </span><span class="o">++</span><span class="w"> </span><span class="n">url</span>
+<span class="w">    </span><span class="n">return</span><span class="w"> </span><span class="o">$</span><span class="w"> </span><span class="s">"Data from "</span><span class="w"> </span><span class="o">++</span><span class="w"> </span><span class="n">url</span>
 
 <span class="nf">main</span><span class="w"> </span><span class="ow">::</span><span class="w"> </span><span class="kt">IO</span><span class="w"> </span><span class="nb">()</span>
 <span class="nf">main</span><span class="w"> </span><span class="ow">=</span><span class="w"> </span><span class="kr">do</span>
 <span class="w">    </span><span class="c1">-- 非同期実行</span>
-<span class="w">    </span><span class="n">handle</span><span class="w"> </span><span class="ow">&lt;-</span><span class="w"> </span><span class="n">async</span><span class="w"> </span><span class="o">$</span><span class="w"> </span><span class="n">fetchData</span><span class="w"> </span><span class="s">&quot;https://example.com&quot;</span>
+<span class="w">    </span><span class="n">handle</span><span class="w"> </span><span class="ow">&lt;-</span><span class="w"> </span><span class="n">async</span><span class="w"> </span><span class="o">$</span><span class="w"> </span><span class="n">fetchData</span><span class="w"> </span><span class="s">"https://example.com"</span>
 
 <span class="w">    </span><span class="c1">-- 同期的に待機</span>
 <span class="w">    </span><span class="n">result</span><span class="w"> </span><span class="ow">&lt;-</span><span class="w"> </span><span class="n">wait</span><span class="w"> </span><span class="n">handle</span>
@@ -3481,7 +3481,7 @@
 <span class="nf">main</span><span class="w"> </span><span class="ow">::</span><span class="w"> </span><span class="kt">IO</span><span class="w"> </span><span class="nb">()</span>
 <span class="nf">main</span><span class="w"> </span><span class="ow">=</span><span class="w"> </span><span class="kr">do</span>
 <span class="w">    </span><span class="n">results</span><span class="w"> </span><span class="ow">&lt;-</span><span class="w"> </span><span class="n">downloadAll</span>
-<span class="w">        </span><span class="p">[</span><span class="s">&quot;https://a.com&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;https://b.com&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;https://c.com&quot;</span><span class="p">]</span>
+<span class="w">        </span><span class="p">[</span><span class="s">"https://a.com"</span><span class="p">,</span><span class="w"> </span><span class="s">"https://b.com"</span><span class="p">,</span><span class="w"> </span><span class="s">"https://c.com"</span><span class="p">]</span>
 <span class="w">    </span><span class="n">mapM_</span><span class="w"> </span><span class="n">putStrLn</span><span class="w"> </span><span class="n">results</span>
 </code></pre></div>
 <hr />
@@ -3580,10 +3580,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "toc.integrate", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "toc.integrate", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
       

@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.3">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -55,7 +55,7 @@
     
       <link rel="stylesheet" href="../../docs/mkdocs/assets/css/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -3421,7 +3421,7 @@
 <p>本章では、Clojure の core.async ライブラリを詳しく学びます。</p>
 <hr />
 <h2 id="_2">チャネル基礎<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">require</span><span class="w"> </span><span class="o">&#39;</span><span class="p">[</span><span class="nv">clojure.core.async</span><span class="w"> </span><span class="ss">:as</span><span class="w"> </span><span class="nv">async</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">require</span><span class="w"> </span><span class="o">'</span><span class="p">[</span><span class="nv">clojure.core.async</span><span class="w"> </span><span class="ss">:as</span><span class="w"> </span><span class="nv">async</span>
 <span class="w">           </span><span class="ss">:refer</span><span class="w"> </span><span class="p">[</span><span class="nv">chan</span><span class="w"> </span><span class="nv">go</span><span class="w"> </span><span class="nv">&gt;!</span><span class="w"> </span><span class="nv">&lt;!</span><span class="w"> </span><span class="nv">&gt;!!</span><span class="w"> </span><span class="nv">&lt;!!</span><span class="w"> </span><span class="nv">close!</span><span class="p">]])</span>
 
 <span class="c1">;; チャネル作成</span>
@@ -3429,11 +3429,11 @@
 <span class="p">(</span><span class="k">def </span><span class="nv">ch</span><span class="w"> </span><span class="p">(</span><span class="nf">chan</span><span class="w"> </span><span class="mi">10</span><span class="p">))</span><span class="w">        </span><span class="c1">;; バッファサイズ 10</span>
 
 <span class="c1">;; go ブロック内での操作</span>
-<span class="p">(</span><span class="nf">go</span><span class="w"> </span><span class="p">(</span><span class="nf">&gt;!</span><span class="w"> </span><span class="nv">ch</span><span class="w"> </span><span class="s">&quot;hello&quot;</span><span class="p">))</span><span class="w">      </span><span class="c1">;; 非ブロッキング送信</span>
+<span class="p">(</span><span class="nf">go</span><span class="w"> </span><span class="p">(</span><span class="nf">&gt;!</span><span class="w"> </span><span class="nv">ch</span><span class="w"> </span><span class="s">"hello"</span><span class="p">))</span><span class="w">      </span><span class="c1">;; 非ブロッキング送信</span>
 <span class="p">(</span><span class="nf">go</span><span class="w"> </span><span class="p">(</span><span class="nb">println </span><span class="p">(</span><span class="nf">&lt;!</span><span class="w"> </span><span class="nv">ch</span><span class="p">)))</span><span class="w">    </span><span class="c1">;; 非ブロッキング受信</span>
 
 <span class="c1">;; 通常スレッドでの操作</span>
-<span class="p">(</span><span class="nf">&gt;!!</span><span class="w"> </span><span class="nv">ch</span><span class="w"> </span><span class="s">&quot;hello&quot;</span><span class="p">)</span><span class="w">          </span><span class="c1">;; ブロッキング送信</span>
+<span class="p">(</span><span class="nf">&gt;!!</span><span class="w"> </span><span class="nv">ch</span><span class="w"> </span><span class="s">"hello"</span><span class="p">)</span><span class="w">          </span><span class="c1">;; ブロッキング送信</span>
 <span class="p">(</span><span class="nf">&lt;!!</span><span class="w"> </span><span class="nv">ch</span><span class="p">)</span><span class="w">                  </span><span class="c1">;; ブロッキング受信</span>
 </code></pre></div>
 <hr />
@@ -3441,22 +3441,22 @@
 <div class="highlight"><pre><span></span><code><span class="c1">;; 軽量スレッド（IOC スレッド）</span>
 <span class="p">(</span><span class="nf">go</span>
 <span class="w">  </span><span class="p">(</span><span class="k">let </span><span class="p">[</span><span class="nv">result</span><span class="w"> </span><span class="p">(</span><span class="nf">&lt;!</span><span class="w"> </span><span class="p">(</span><span class="nf">async/timeout</span><span class="w"> </span><span class="mi">1000</span><span class="p">))]</span>
-<span class="w">    </span><span class="p">(</span><span class="nb">println </span><span class="s">&quot;1秒経過&quot;</span><span class="p">)))</span>
+<span class="w">    </span><span class="p">(</span><span class="nb">println </span><span class="s">"1秒経過"</span><span class="p">)))</span>
 
 <span class="c1">;; 複数の go ブロック</span>
 <span class="p">(</span><span class="k">let </span><span class="p">[</span><span class="nv">ch</span><span class="w"> </span><span class="p">(</span><span class="nf">chan</span><span class="p">)]</span>
 <span class="w">  </span><span class="p">(</span><span class="nf">go</span><span class="w"> </span><span class="p">(</span><span class="nf">&gt;!</span><span class="w"> </span><span class="nv">ch</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span>
 <span class="w">  </span><span class="p">(</span><span class="nf">go</span><span class="w"> </span><span class="p">(</span><span class="nf">&gt;!</span><span class="w"> </span><span class="nv">ch</span><span class="w"> </span><span class="mi">2</span><span class="p">))</span>
-<span class="w">  </span><span class="p">(</span><span class="nf">go</span><span class="w"> </span><span class="p">(</span><span class="nb">println </span><span class="s">&quot;受信:&quot;</span><span class="w"> </span><span class="p">(</span><span class="nf">&lt;!</span><span class="w"> </span><span class="nv">ch</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="nf">&lt;!</span><span class="w"> </span><span class="nv">ch</span><span class="p">))))</span>
+<span class="w">  </span><span class="p">(</span><span class="nf">go</span><span class="w"> </span><span class="p">(</span><span class="nb">println </span><span class="s">"受信:"</span><span class="w"> </span><span class="p">(</span><span class="nf">&lt;!</span><span class="w"> </span><span class="nv">ch</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="nf">&lt;!</span><span class="w"> </span><span class="nv">ch</span><span class="p">))))</span>
 </code></pre></div>
 <hr />
 <h2 id="alt-alts">alt! と alts!<a class="headerlink" href="#alt-alts" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="c1">;; 複数チャネルから選択</span>
 <span class="p">(</span><span class="nf">go</span>
 <span class="w">  </span><span class="p">(</span><span class="nf">alt!</span>
-<span class="w">    </span><span class="nv">ch1</span><span class="w"> </span><span class="p">([</span><span class="nv">v</span><span class="p">]</span><span class="w"> </span><span class="p">(</span><span class="nb">println </span><span class="s">&quot;ch1 から&quot;</span><span class="w"> </span><span class="nv">v</span><span class="p">))</span>
-<span class="w">    </span><span class="nv">ch2</span><span class="w"> </span><span class="p">([</span><span class="nv">v</span><span class="p">]</span><span class="w"> </span><span class="p">(</span><span class="nb">println </span><span class="s">&quot;ch2 から&quot;</span><span class="w"> </span><span class="nv">v</span><span class="p">))</span>
-<span class="w">    </span><span class="p">(</span><span class="nf">async/timeout</span><span class="w"> </span><span class="mi">1000</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="nb">println </span><span class="s">&quot;タイムアウト&quot;</span><span class="p">)))</span>
+<span class="w">    </span><span class="nv">ch1</span><span class="w"> </span><span class="p">([</span><span class="nv">v</span><span class="p">]</span><span class="w"> </span><span class="p">(</span><span class="nb">println </span><span class="s">"ch1 から"</span><span class="w"> </span><span class="nv">v</span><span class="p">))</span>
+<span class="w">    </span><span class="nv">ch2</span><span class="w"> </span><span class="p">([</span><span class="nv">v</span><span class="p">]</span><span class="w"> </span><span class="p">(</span><span class="nb">println </span><span class="s">"ch2 から"</span><span class="w"> </span><span class="nv">v</span><span class="p">))</span>
+<span class="w">    </span><span class="p">(</span><span class="nf">async/timeout</span><span class="w"> </span><span class="mi">1000</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="nb">println </span><span class="s">"タイムアウト"</span><span class="p">)))</span>
 </code></pre></div>
 <hr />
 <h2 id="_3">パイプライン<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
@@ -3576,10 +3576,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "toc.integrate", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "toc.integrate", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
       

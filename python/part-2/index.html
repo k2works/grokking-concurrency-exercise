@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.3">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -55,7 +55,7 @@
     
       <link rel="stylesheet" href="../../docs/mkdocs/assets/css/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -3628,7 +3628,7 @@
 <h3 id="_4">スレッドの作成と実行<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="ch">#!/usr/bin/env python3</span>
 
-<span class="sd">&quot;&quot;&quot;スレッドの基本的な使い方&quot;&quot;&quot;</span>
+<span class="sd">"""スレッドの基本的な使い方"""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
@@ -3637,18 +3637,18 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">cpu_waster</span><span class="p">(</span><span class="n">i</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;時間のかかる処理をシミュレート&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""時間のかかる処理をシミュレート"""</span>
     <span class="n">name</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">current_thread</span><span class="p">()</span><span class="o">.</span><span class="n">name</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> doing </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2"> work&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> doing </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2"> work"</span><span class="p">)</span>
     <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">display_threads</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;現在のスレッド情報を表示&quot;&quot;&quot;</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;-&quot;</span> <span class="o">*</span> <span class="mi">10</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Current process PID: </span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">getpid</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Thread Count: </span><span class="si">{</span><span class="n">threading</span><span class="o">.</span><span class="n">active_count</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Active threads:&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""現在のスレッド情報を表示"""</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">10</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Current process PID: </span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">getpid</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Thread Count: </span><span class="si">{</span><span class="n">threading</span><span class="o">.</span><span class="n">active_count</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Active threads:"</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">thread</span> <span class="ow">in</span> <span class="n">threading</span><span class="o">.</span><span class="n">enumerate</span><span class="p">():</span>
         <span class="nb">print</span><span class="p">(</span><span class="n">thread</span><span class="p">)</span>
 
@@ -3656,7 +3656,7 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">num_threads</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
     <span class="n">display_threads</span><span class="p">()</span>
 
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Starting </span><span class="si">{</span><span class="n">num_threads</span><span class="si">}</span><span class="s2"> CPU wasters...&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Starting </span><span class="si">{</span><span class="n">num_threads</span><span class="si">}</span><span class="s2"> CPU wasters..."</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_threads</span><span class="p">):</span>
         <span class="c1"># スレッドの作成と開始</span>
         <span class="n">thread</span> <span class="o">=</span> <span class="n">Thread</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="n">cpu_waster</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="p">(</span><span class="n">i</span><span class="p">,))</span>
@@ -3665,7 +3665,7 @@
     <span class="n">display_threads</span><span class="p">()</span>
 
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
     <span class="n">num_threads</span> <span class="o">=</span> <span class="mi">5</span>
     <span class="n">main</span><span class="p">(</span><span class="n">num_threads</span><span class="p">)</span>
 </code></pre></div>
@@ -3693,7 +3693,7 @@ Active threads:
 <h3 id="_6">プロセスのライフサイクル<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="ch">#!/usr/bin/env python3</span>
 
-<span class="sd">&quot;&quot;&quot;プロセスのライフサイクル&quot;&quot;&quot;</span>
+<span class="sd">"""プロセスのライフサイクル"""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">multiprocessing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Process</span>
@@ -3701,43 +3701,43 @@ Active threads:
 
 <span class="k">class</span><span class="w"> </span><span class="nc">Worker</span><span class="p">(</span><span class="n">Process</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Worker started...&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Worker started..."</span><span class="p">)</span>
         <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Worker is done.&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Worker is done."</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Boss requesting Worker&#39;s help.&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Boss requesting Worker's help."</span><span class="p">)</span>
     <span class="n">worker</span> <span class="o">=</span> <span class="n">Worker</span><span class="p">()</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\t</span><span class="s2">Worker alive?: </span><span class="si">{</span><span class="n">worker</span><span class="o">.</span><span class="n">is_alive</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>  <span class="c1"># False</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\t</span><span class="s2">Worker alive?: </span><span class="si">{</span><span class="n">worker</span><span class="o">.</span><span class="n">is_alive</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>  <span class="c1"># False</span>
 
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Boss tells Worker to start.&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Boss tells Worker to start."</span><span class="p">)</span>
     <span class="n">worker</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\t</span><span class="s2">Worker alive?: </span><span class="si">{</span><span class="n">worker</span><span class="o">.</span><span class="n">is_alive</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>  <span class="c1"># True</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\t</span><span class="s2">Worker alive?: </span><span class="si">{</span><span class="n">worker</span><span class="o">.</span><span class="n">is_alive</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>  <span class="c1"># True</span>
 
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Boss goes for coffee.&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Boss goes for coffee."</span><span class="p">)</span>
     <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\t</span><span class="s2">Worker alive?: </span><span class="si">{</span><span class="n">worker</span><span class="o">.</span><span class="n">is_alive</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>  <span class="c1"># True</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\t</span><span class="s2">Worker alive?: </span><span class="si">{</span><span class="n">worker</span><span class="o">.</span><span class="n">is_alive</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>  <span class="c1"># True</span>
 
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Boss patiently waits for Worker to finish and join...&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Boss patiently waits for Worker to finish and join..."</span><span class="p">)</span>
     <span class="n">worker</span><span class="o">.</span><span class="n">join</span><span class="p">()</span>  <span class="c1"># ワーカーの完了を待機</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\t</span><span class="s2">Worker alive?: </span><span class="si">{</span><span class="n">worker</span><span class="o">.</span><span class="n">is_alive</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>  <span class="c1"># False</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\t</span><span class="s2">Worker alive?: </span><span class="si">{</span><span class="n">worker</span><span class="o">.</span><span class="n">is_alive</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>  <span class="c1"># False</span>
 
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Boss and Worker are both done!&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Boss and Worker are both done!"</span><span class="p">)</span>
 
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
     <span class="n">main</span><span class="p">()</span>
 </code></pre></div>
 <h4 id="_7">プロセスの状態遷移<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h4>
-<p><img src="data:image/svg+xml;base64,PD9wbGFudHVtbCAxLjIwMjYuMj8+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiBjb250ZW50U3R5bGVUeXBlPSJ0ZXh0L2NzcyIgZGF0YS1kaWFncmFtLXR5cGU9IlNUQVRFIiBoZWlnaHQ9IjEyOXB4IiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBzdHlsZT0id2lkdGg6ODE4cHg7aGVpZ2h0OjEyOXB4O2JhY2tncm91bmQ6I0ZGRkZGRjsiIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCAwIDgxOCAxMjkiIHdpZHRoPSI4MThweCIgem9vbUFuZFBhbj0ibWFnbmlmeSI+PGRlZnMvPjxnPjxnIGNsYXNzPSJlbnRpdHkiIGRhdGEtcXVhbGlmaWVkLW5hbWU9IkNyZWF0ZWQiIGlkPSJlbnQwMDAyIj48cmVjdCBmaWxsPSIjRkZGRkZGIiBoZWlnaHQ9IjUwIiByeD0iMTIuNSIgcnk9IjEyLjUiIHN0eWxlPSJzdHJva2U6IzAwMDAwMDtzdHJva2Utd2lkdGg6MTsiIHdpZHRoPSI3NS43MTI5IiB4PSIxMiIgeT0iMTIiLz48bGluZSBzdHlsZT0ic3Ryb2tlOiMwMDAwMDA7c3Ryb2tlLXdpZHRoOjE7IiB4MT0iMTIiIHgyPSI4Ny43MTI5IiB5MT0iMzguMjk2OSIgeTI9IjM4LjI5NjkiLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iVmVyZGFuYSIgZm9udC1zaXplPSIxNCIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI1NS43MTI5IiB4PSIyMiIgeT0iMjkuOTk1MSI+Q3JlYXRlZDwvdGV4dD48L2c+PGcgY2xhc3M9ImVudGl0eSIgZGF0YS1xdWFsaWZpZWQtbmFtZT0iU3RhcnRlZCIgaWQ9ImVudDAwMDMiPjxyZWN0IGZpbGw9IiNGRkZGRkYiIGhlaWdodD0iNTAiIHJ4PSIxMi41IiByeT0iMTIuNSIgc3R5bGU9InN0cm9rZTojMDAwMDAwO3N0cm9rZS13aWR0aDoxOyIgd2lkdGg9IjcxLjcwMDIiIHg9IjIyMy4xIiB5PSIxMiIvPjxsaW5lIHN0eWxlPSJzdHJva2U6IzAwMDAwMDtzdHJva2Utd2lkdGg6MTsiIHgxPSIyMjMuMSIgeDI9IjI5NC44MDAyIiB5MT0iMzguMjk2OSIgeTI9IjM4LjI5NjkiLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iVmVyZGFuYSIgZm9udC1zaXplPSIxNCIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI1MS43MDAyIiB4PSIyMzMuMSIgeT0iMjkuOTk1MSI+U3RhcnRlZDwvdGV4dD48L2c+PGcgY2xhc3M9ImVudGl0eSIgZGF0YS1xdWFsaWZpZWQtbmFtZT0iUnVubmluZyIgaWQ9ImVudDAwMDQiPjxyZWN0IGZpbGw9IiNGRkZGRkYiIGhlaWdodD0iNTAiIHJ4PSIxMi41IiByeT0iMTIuNSIgc3R5bGU9InN0cm9rZTojMDAwMDAwO3N0cm9rZS13aWR0aDoxOyIgd2lkdGg9Ijc3Ljk5NjEiIHg9IjQ3Mi40NCIgeT0iMTIiLz48bGluZSBzdHlsZT0ic3Ryb2tlOiMwMDAwMDA7c3Ryb2tlLXdpZHRoOjE7IiB4MT0iNDcyLjQ0IiB4Mj0iNTUwLjQzNjEiIHkxPSIzOC4yOTY5IiB5Mj0iMzguMjk2OSIvPjx0ZXh0IGZpbGw9IiMwMDAwMDAiIGZvbnQtZmFtaWx5PSJWZXJkYW5hIiBmb250LXNpemU9IjE0IiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjU3Ljk5NjEiIHg9IjQ4Mi40NCIgeT0iMjkuOTk1MSI+UnVubmluZzwvdGV4dD48L2c+PGcgY2xhc3M9ImVudGl0eSIgZGF0YS1xdWFsaWZpZWQtbmFtZT0iRmluaXNoZWQiIGlkPSJlbnQwMDA1Ij48cmVjdCBmaWxsPSIjRkZGRkZGIiBoZWlnaHQ9IjUwIiByeD0iMTIuNSIgcnk9IjEyLjUiIHN0eWxlPSJzdHJva2U6IzAwMDAwMDtzdHJva2Utd2lkdGg6MTsiIHdpZHRoPSI3OC4zNzIxIiB4PSI3MDAuODgiIHk9IjEyIi8+PGxpbmUgc3R5bGU9InN0cm9rZTojMDAwMDAwO3N0cm9rZS13aWR0aDoxOyIgeDE9IjcwMC44OCIgeDI9Ijc3OS4yNTIxIiB5MT0iMzguMjk2OSIgeTI9IjM4LjI5NjkiLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iVmVyZGFuYSIgZm9udC1zaXplPSIxNCIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI1OC4zNzIxIiB4PSI3MTAuODgiIHk9IjI5Ljk5NTEiPkZpbmlzaGVkPC90ZXh0PjwvZz48ZyBjbGFzcz0iZW50aXR5IiBkYXRhLXF1YWxpZmllZC1uYW1lPSJHTU4yIiBkYXRhLXNvdXJjZS1saW5lPSIxMyIgaWQ9ImVudDAwMDMiPjxwYXRoIGQ9Ik0xODkuNzEsOTcuNDQgTDE4OS43MSwxMjIuNTcyOCBBMCwwIDAgMCAwIDE4OS43MSwxMjIuNTcyOCBMMzI4LjE5MjQsMTIyLjU3MjggQTAsMCAwIDAgMCAzMjguMTkyNCwxMjIuNTcyOCBMMzI4LjE5MjQsMTA3LjQ0IEwzMTguMTkyNCw5Ny40NCBMMjYyLjk1LDk3LjQ0IEwyNTguOTUsNjIuMzkgTDI1NC45NSw5Ny40NCBMMTg5LjcxLDk3LjQ0IEEwLDAgMCAwIDAgMTg5LjcxLDk3LjQ0IiBmaWxsPSIjRkZGRkZGIiBzdHlsZT0ic3Ryb2tlOiMwMDAwMDA7c3Ryb2tlLXdpZHRoOjE7Ii8+PHBhdGggZD0iTTMxOC4xOTI0LDk3LjQ0IEwzMTguMTkyNCwxMDcuNDQgTDMyOC4xOTI0LDEwNy40NCBMMzE4LjE5MjQsOTcuNDQiIGZpbGw9IiNGRkZGRkYiIHN0eWxlPSJzdHJva2U6IzAwMDAwMDtzdHJva2Utd2lkdGg6MTsiLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iVmVyZGFuYSIgZm9udC1zaXplPSIxMyIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSIxMTcuNDgyNCIgeD0iMTk1LjcxIiB5PSIxMTQuNTA2OSI+aXNfYWxpdmUoKSA9PSBUcnVlPC90ZXh0PjwvZz48ZyBjbGFzcz0iZW50aXR5IiBkYXRhLXF1YWxpZmllZC1uYW1lPSJHTU41IiBkYXRhLXNvdXJjZS1saW5lPSIxNCIgaWQ9ImVudDAwMDYiPjxwYXRoIGQ9Ik00NDIuMiw5Ny40NCBMNDQyLjIsMTIyLjU3MjggQTAsMCAwIDAgMCA0NDIuMiwxMjIuNTcyOCBMNTgwLjY4MjQsMTIyLjU3MjggQTAsMCAwIDAgMCA1ODAuNjgyNCwxMjIuNTcyOCBMNTgwLjY4MjQsMTA3LjQ0IEw1NzAuNjgyNCw5Ny40NCBMNTE1LjQ0LDk3LjQ0IEw1MTEuNDQsNjIuMzkgTDUwNy40NCw5Ny40NCBMNDQyLjIsOTcuNDQgQTAsMCAwIDAgMCA0NDIuMiw5Ny40NCIgZmlsbD0iI0ZGRkZGRiIgc3R5bGU9InN0cm9rZTojMDAwMDAwO3N0cm9rZS13aWR0aDoxOyIvPjxwYXRoIGQ9Ik01NzAuNjgyNCw5Ny40NCBMNTcwLjY4MjQsMTA3LjQ0IEw1ODAuNjgyNCwxMDcuNDQgTDU3MC42ODI0LDk3LjQ0IiBmaWxsPSIjRkZGRkZGIiBzdHlsZT0ic3Ryb2tlOiMwMDAwMDA7c3Ryb2tlLXdpZHRoOjE7Ii8+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IlZlcmRhbmEiIGZvbnQtc2l6ZT0iMTMiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iMTE3LjQ4MjQiIHg9IjQ0OC4yIiB5PSIxMTQuNTA2OSI+aXNfYWxpdmUoKSA9PSBUcnVlPC90ZXh0PjwvZz48ZyBjbGFzcz0iZW50aXR5IiBkYXRhLXF1YWxpZmllZC1uYW1lPSJHTU44IiBkYXRhLXNvdXJjZS1saW5lPSIxNSIgaWQ9ImVudDAwMDkiPjxwYXRoIGQ9Ik02NjguNjgsOTcuNDQgTDY2OC42OCwxMjIuNTcyOCBBMCwwIDAgMCAwIDY2OC42OCwxMjIuNTcyOCBMODExLjQ2NjEsMTIyLjU3MjggQTAsMCAwIDAgMCA4MTEuNDY2MSwxMjIuNTcyOCBMODExLjQ2NjEsMTA3LjQ0IEw4MDEuNDY2MSw5Ny40NCBMNzQ0LjA3LDk3LjQ0IEw3NDAuMDcsNjIuMzkgTDczNi4wNyw5Ny40NCBMNjY4LjY4LDk3LjQ0IEEwLDAgMCAwIDAgNjY4LjY4LDk3LjQ0IiBmaWxsPSIjRkZGRkZGIiBzdHlsZT0ic3Ryb2tlOiMwMDAwMDA7c3Ryb2tlLXdpZHRoOjE7Ii8+PHBhdGggZD0iTTgwMS40NjYxLDk3LjQ0IEw4MDEuNDY2MSwxMDcuNDQgTDgxMS40NjYxLDEwNy40NCBMODAxLjQ2NjEsOTcuNDQiIGZpbGw9IiNGRkZGRkYiIHN0eWxlPSJzdHJva2U6IzAwMDAwMDtzdHJva2Utd2lkdGg6MTsiLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iVmVyZGFuYSIgZm9udC1zaXplPSIxMyIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSIxMjEuNzg2MSIgeD0iNjc0LjY4IiB5PSIxMTQuNTA2OSI+aXNfYWxpdmUoKSA9PSBGYWxzZTwvdGV4dD48L2c+PCEtLWxpbmsgQ3JlYXRlZCB0byBTdGFydGVkLS0+PGcgY2xhc3M9ImxpbmsiIGRhdGEtZW50aXR5LTE9ImVudDAwMDIiIGRhdGEtZW50aXR5LTI9ImVudDAwMDMiIGRhdGEtbGluay10eXBlPSJkZXBlbmRlbmN5IiBkYXRhLXNvdXJjZS1saW5lPSI5IiBpZD0ibG5rMiI+PHBhdGggZD0iTTg3Ljg4LDM3IEMxMjYuMDQsMzcgMTc5LjExLDM3IDIxNi42MywzNyIgZmlsbD0ibm9uZSIgaWQ9IkNyZWF0ZWQtdG8tU3RhcnRlZCIgc3R5bGU9InN0cm9rZTojMDAwMDAwO3N0cm9rZS13aWR0aDoxOyIvPjxwb2x5Z29uIGZpbGw9IiMwMDAwMDAiIHBvaW50cz0iMjIyLjYzLDM3LDIxMy42MywzMywyMTcuNjMsMzcsMjEzLjYzLDQxLDIyMi42MywzNyIgc3R5bGU9InN0cm9rZTojMDAwMDAwO3N0cm9rZS13aWR0aDoxOyIvPjx0ZXh0IGZpbGw9IiMwMDAwMDAiIGZvbnQtZmFtaWx5PSJWZXJkYW5hIiBmb250LXNpemU9IjEzIiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjQwLjQyMTkiIHg9IjExOC43MSIgeT0iMzMuMDY2OSI+c3RhcnQoKTwvdGV4dD48L2c+PCEtLWxpbmsgU3RhcnRlZCB0byBSdW5uaW5nLS0+PGcgY2xhc3M9ImxpbmsiIGRhdGEtZW50aXR5LTE9ImVudDAwMDMiIGRhdGEtZW50aXR5LTI9ImVudDAwMDQiIGRhdGEtbGluay10eXBlPSJkZXBlbmRlbmN5IiBkYXRhLXNvdXJjZS1saW5lPSIxMCIgaWQ9ImxuazMiPjxwYXRoIGQ9Ik0yOTUuMDUsMzcgQzM0MS43NywzNyA0MTguMDksMzcgNDY2LjMsMzciIGZpbGw9Im5vbmUiIGlkPSJTdGFydGVkLXRvLVJ1bm5pbmciIHN0eWxlPSJzdHJva2U6IzAwMDAwMDtzdHJva2Utd2lkdGg6MTsiLz48cG9seWdvbiBmaWxsPSIjMDAwMDAwIiBwb2ludHM9IjQ3Mi4zLDM3LDQ2My4zLDMzLDQ2Ny4zLDM3LDQ2My4zLDQxLDQ3Mi4zLDM3IiBzdHlsZT0ic3Ryb2tlOiMwMDAwMDA7c3Ryb2tlLXdpZHRoOjE7Ii8+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IlZlcmRhbmEiIGZvbnQtc2l6ZT0iMTMiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iNTIuMDAwMSIgeD0iMzU5LjIiIHk9IjMzLjA2NjkiPiYjMjM0NTU7JiMzNDg5MjsmIzM4MjgzOyYjMjI5ODc7PC90ZXh0PjwvZz48IS0tbGluayBSdW5uaW5nIHRvIEZpbmlzaGVkLS0+PGcgY2xhc3M9ImxpbmsiIGRhdGEtZW50aXR5LTE9ImVudDAwMDQiIGRhdGEtZW50aXR5LTI9ImVudDAwMDUiIGRhdGEtbGluay10eXBlPSJkZXBlbmRlbmN5IiBkYXRhLXNvdXJjZS1saW5lPSIxMSIgaWQ9ImxuazQiPjxwYXRoIGQ9Ik01NTAuODgsMzcgQzU5Mi41NiwzNyA2NTIuNjksMzcgNjk0LjQ0LDM3IiBmaWxsPSJub25lIiBpZD0iUnVubmluZy10by1GaW5pc2hlZCIgc3R5bGU9InN0cm9rZTojMDAwMDAwO3N0cm9rZS13aWR0aDoxOyIvPjxwb2x5Z29uIGZpbGw9IiMwMDAwMDAiIHBvaW50cz0iNzAwLjQ0LDM3LDY5MS40NCwzMyw2OTUuNDQsMzcsNjkxLjQ0LDQxLDcwMC40NCwzNyIgc3R5bGU9InN0cm9rZTojMDAwMDAwO3N0cm9rZS13aWR0aDoxOyIvPjx0ZXh0IGZpbGw9IiMwMDAwMDAiIGZvbnQtZmFtaWx5PSJWZXJkYW5hIiBmb250LXNpemU9IjEzIiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjI2IiB4PSI2MTEuNjgiIHk9IjMzLjA2NjkiPiYjMjM0MzY7JiMyMDEwMjs8L3RleHQ+PC9nPjw/cGxhbnR1bWwtc3JjIFhPcW4zZTkwNDROeEZTTk9HVTQ1SkIwbnVHMWdSck9QTzFCT0RSazNIeDIxc2pQT3NOYTBwb0U5dGlCNWkwNWpoNlItXzNWX0pwWjc0YzVWSTVBWW05STFESFpBU2VRNDNFd09qMUIyaWNJNFhLNHRhYndqTTlmMUJJa2JJNk16WWFjSHBQcWYtWC1PSmtWLTBzUFdrb3E4WFJ6cVJmX1d0RlBzVmJ3UXJ3YmtoeE5tdm14bmlILWNVVG9GR1laandoUVFNUFVXcXI0NXNPcWl3ODExMjU0NFFyRlhCcGlLX2NUN3BUem1CMGtCUm0wMD8+PC9nPjwvc3ZnPg==" class="uml" alt="uml diagram" title="" /></p>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2ZXJzaW9uPSIxLjEiIGRhdGEtZGlhZ3JhbS10eXBlPSJTVEFURSIgc3R5bGU9IndpZHRoOjgyNnB4O2hlaWdodDoxMzdweDtiYWNrZ3JvdW5kOiNGRkZGRkY7IiB3aWR0aD0iODI2cHgiIGhlaWdodD0iMTM3cHgiIHZpZXdCb3g9IjAgMCA4MjYgMTM3IiB6b29tQW5kUGFuPSJtYWduaWZ5IiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBjb250ZW50U3R5bGVUeXBlPSJ0ZXh0L2NzcyI+PD9wbGFudHVtbCAxLjIwMjYuMTA/PjxkZWZzLz48ZyBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIj48ZyBjbGFzcz0iZW50aXR5IiBkYXRhLXF1YWxpZmllZC1uYW1lPSJDcmVhdGVkIiBpZD0iZW50MDAwMSIgZGF0YS1zb3VyY2UtbGluZT0iNCI+PHJlY3QgeD0iMTIiIHk9IjEyIiB3aWR0aD0iNzUuNzEzIiBoZWlnaHQ9IjUwIiBmaWxsPSIjRkZGIiBzdHlsZT0ic3Ryb2tlOiMwMDA7c3Ryb2tlLXdpZHRoOjE7IiByeD0iMTIuNSIgcnk9IjEyLjUiLz48bGluZSB4MT0iMTIiIHkxPSIzOC4yOTciIHgyPSI4Ny43MTMiIHkyPSIzOC4yOTciIHN0eWxlPSJzdHJva2U6IzAwMDtzdHJva2Utd2lkdGg6MTsiLz48dGV4dCB4PSIyMiIgeT0iMjkuOTk1IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSI1NS43MTMiIGZvbnQtZmFtaWx5PSJWZXJkYW5hIj5DcmVhdGVkPC90ZXh0PjwvZz48ZyBjbGFzcz0iZW50aXR5IiBkYXRhLXF1YWxpZmllZC1uYW1lPSJTdGFydGVkIiBpZD0iZW50MDAwMiIgZGF0YS1zb3VyY2UtbGluZT0iNSI+PHJlY3QgeD0iMjIzLjEiIHk9IjEyIiB3aWR0aD0iNzEuNyIgaGVpZ2h0PSI1MCIgZmlsbD0iI0ZGRiIgc3R5bGU9InN0cm9rZTojMDAwO3N0cm9rZS13aWR0aDoxOyIgcng9IjEyLjUiIHJ5PSIxMi41Ii8+PGxpbmUgeDE9IjIyMy4xIiB5MT0iMzguMjk3IiB4Mj0iMjk0LjgiIHkyPSIzOC4yOTciIHN0eWxlPSJzdHJva2U6IzAwMDtzdHJva2Utd2lkdGg6MTsiLz48dGV4dCB4PSIyMzMuMSIgeT0iMjkuOTk1IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSI1MS43IiBmb250LWZhbWlseT0iVmVyZGFuYSI+U3RhcnRlZDwvdGV4dD48L2c+PGcgY2xhc3M9ImVudGl0eSIgZGF0YS1xdWFsaWZpZWQtbmFtZT0iUnVubmluZyIgaWQ9ImVudDAwMDMiIGRhdGEtc291cmNlLWxpbmU9IjYiPjxyZWN0IHg9IjQ3Mi40NCIgeT0iMTIiIHdpZHRoPSI3Ny45OTYiIGhlaWdodD0iNTAiIGZpbGw9IiNGRkYiIHN0eWxlPSJzdHJva2U6IzAwMDtzdHJva2Utd2lkdGg6MTsiIHJ4PSIxMi41IiByeT0iMTIuNSIvPjxsaW5lIHgxPSI0NzIuNDQiIHkxPSIzOC4yOTciIHgyPSI1NTAuNDM2IiB5Mj0iMzguMjk3IiBzdHlsZT0ic3Ryb2tlOiMwMDA7c3Ryb2tlLXdpZHRoOjE7Ii8+PHRleHQgeD0iNDgyLjQ0IiB5PSIyOS45OTUiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjU3Ljk5NiIgZm9udC1mYW1pbHk9IlZlcmRhbmEiPlJ1bm5pbmc8L3RleHQ+PC9nPjxnIGNsYXNzPSJlbnRpdHkiIGRhdGEtcXVhbGlmaWVkLW5hbWU9IkZpbmlzaGVkIiBpZD0iZW50MDAwNCIgZGF0YS1zb3VyY2UtbGluZT0iNyI+PHJlY3QgeD0iNzAwLjg4IiB5PSIxMiIgd2lkdGg9Ijc4LjM3MiIgaGVpZ2h0PSI1MCIgZmlsbD0iI0ZGRiIgc3R5bGU9InN0cm9rZTojMDAwO3N0cm9rZS13aWR0aDoxOyIgcng9IjEyLjUiIHJ5PSIxMi41Ii8+PGxpbmUgeDE9IjcwMC44OCIgeTE9IjM4LjI5NyIgeDI9Ijc3OS4yNTIiIHkyPSIzOC4yOTciIHN0eWxlPSJzdHJva2U6IzAwMDtzdHJva2Utd2lkdGg6MTsiLz48dGV4dCB4PSI3MTAuODgiIHk9IjI5Ljk5NSIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iNTguMzcyIiBmb250LWZhbWlseT0iVmVyZGFuYSI+RmluaXNoZWQ8L3RleHQ+PC9nPjxnIGNsYXNzPSJlbnRpdHkiIGRhdGEtcXVhbGlmaWVkLW5hbWU9IkdNTjgiIGlkPSJlbnQwMDA5IiBkYXRhLXNvdXJjZS1saW5lPSIxMyI+PHBhdGggZD0iTTE4OS43MSw5Ny40NCBMMTg5LjcxLDEyMi41NzMgQTAsMCAwIDAgMCAxODkuNzEsMTIyLjU3MyBMMzI4LjE5MiwxMjIuNTczIEEwLDAgMCAwIDAgMzI4LjE5MiwxMjIuNTczIEwzMjguMTkyLDEwNy40NCBMMzE4LjE5Miw5Ny40NCBMMjYyLjk1LDk3LjQ0IEwyNTguOTUsNjIuMzkgTDI1NC45NSw5Ny40NCBMMTg5LjcxLDk3LjQ0IEEwLDAgMCAwIDAgMTg5LjcxLDk3LjQ0IiBzdHlsZT0ic3Ryb2tlOiMwMDA7c3Ryb2tlLXdpZHRoOjE7IiBmaWxsPSIjRkZGIi8+PHBhdGggZD0iTTMxOC4xOTIsOTcuNDQgTDMxOC4xOTIsMTA3LjQ0IEwzMjguMTkyLDEwNy40NCBMMzE4LjE5Miw5Ny40NCIgc3R5bGU9InN0cm9rZTojMDAwO3N0cm9rZS13aWR0aDoxOyIgZmlsbD0iI0ZGRiIvPjx0ZXh0IHg9IjE5NS43MSIgeT0iMTE0LjUwNyIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxMyIgdGV4dExlbmd0aD0iMTE3LjQ4MiIgZm9udC1mYW1pbHk9IlZlcmRhbmEiPmlzX2FsaXZlKCkgPT0gVHJ1ZTwvdGV4dD48L2c+PGcgY2xhc3M9ImVudGl0eSIgZGF0YS1xdWFsaWZpZWQtbmFtZT0iR01OMTEiIGlkPSJlbnQwMDEyIiBkYXRhLXNvdXJjZS1saW5lPSIxNCI+PHBhdGggZD0iTTQ0Mi4yLDk3LjQ0IEw0NDIuMiwxMjIuNTczIEEwLDAgMCAwIDAgNDQyLjIsMTIyLjU3MyBMNTgwLjY4MiwxMjIuNTczIEEwLDAgMCAwIDAgNTgwLjY4MiwxMjIuNTczIEw1ODAuNjgyLDEwNy40NCBMNTcwLjY4Miw5Ny40NCBMNTE1LjQ0LDk3LjQ0IEw1MTEuNDQsNjIuMzkgTDUwNy40NCw5Ny40NCBMNDQyLjIsOTcuNDQgQTAsMCAwIDAgMCA0NDIuMiw5Ny40NCIgc3R5bGU9InN0cm9rZTojMDAwO3N0cm9rZS13aWR0aDoxOyIgZmlsbD0iI0ZGRiIvPjxwYXRoIGQ9Ik01NzAuNjgyLDk3LjQ0IEw1NzAuNjgyLDEwNy40NCBMNTgwLjY4MiwxMDcuNDQgTDU3MC42ODIsOTcuNDQiIHN0eWxlPSJzdHJva2U6IzAwMDtzdHJva2Utd2lkdGg6MTsiIGZpbGw9IiNGRkYiLz48dGV4dCB4PSI0NDguMiIgeT0iMTE0LjUwNyIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxMyIgdGV4dExlbmd0aD0iMTE3LjQ4MiIgZm9udC1mYW1pbHk9IlZlcmRhbmEiPmlzX2FsaXZlKCkgPT0gVHJ1ZTwvdGV4dD48L2c+PGcgY2xhc3M9ImVudGl0eSIgZGF0YS1xdWFsaWZpZWQtbmFtZT0iR01OMTQiIGlkPSJlbnQwMDE1IiBkYXRhLXNvdXJjZS1saW5lPSIxNSI+PHBhdGggZD0iTTY2OC42OCw5Ny40NCBMNjY4LjY4LDEyMi41NzMgQTAsMCAwIDAgMCA2NjguNjgsMTIyLjU3MyBMODExLjQ2NiwxMjIuNTczIEEwLDAgMCAwIDAgODExLjQ2NiwxMjIuNTczIEw4MTEuNDY2LDEwNy40NCBMODAxLjQ2Niw5Ny40NCBMNzQ0LjA3LDk3LjQ0IEw3NDAuMDcsNjIuMzkgTDczNi4wNyw5Ny40NCBMNjY4LjY4LDk3LjQ0IEEwLDAgMCAwIDAgNjY4LjY4LDk3LjQ0IiBzdHlsZT0ic3Ryb2tlOiMwMDA7c3Ryb2tlLXdpZHRoOjE7IiBmaWxsPSIjRkZGIi8+PHBhdGggZD0iTTgwMS40NjYsOTcuNDQgTDgwMS40NjYsMTA3LjQ0IEw4MTEuNDY2LDEwNy40NCBMODAxLjQ2Niw5Ny40NCIgc3R5bGU9InN0cm9rZTojMDAwO3N0cm9rZS13aWR0aDoxOyIgZmlsbD0iI0ZGRiIvPjx0ZXh0IHg9IjY3NC42OCIgeT0iMTE0LjUwNyIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxMyIgdGV4dExlbmd0aD0iMTIxLjc4NiIgZm9udC1mYW1pbHk9IlZlcmRhbmEiPmlzX2FsaXZlKCkgPT0gRmFsc2U8L3RleHQ+PC9nPjwhLS1saW5rIENyZWF0ZWQgdG8gU3RhcnRlZC0tPjxnIGNsYXNzPSJsaW5rIiBkYXRhLWVudGl0eS0xPSJlbnQwMDAxIiBkYXRhLWVudGl0eS0yPSJlbnQwMDAyIiBpZD0ibG5rNSIgZGF0YS1zb3VyY2UtbGluZT0iOSIgZGF0YS1saW5rLXR5cGU9ImRlcGVuZGVuY3kiPjxwYXRoIGQ9Ik04Ny44OCwzNyBDMTI2LjA0LDM3IDE4MC4xMSwzNyAyMTcuNjMsMzciIHN0eWxlPSJzdHJva2U6IzAwMDtzdHJva2Utd2lkdGg6MTsiIGZpbGw9Im5vbmUiIGlkPSJDcmVhdGVkLXRvLVN0YXJ0ZWQiLz48cG9seWdvbiBwb2ludHM9IjIyMi42MywzNywyMTMuNjMsMzMsMjE3LjYzLDM3LDIxMy42Myw0MSwyMjIuNjMsMzciIGZpbGw9IiMwMDAiIHN0eWxlPSJzdHJva2U6IzAwMDtzdHJva2Utd2lkdGg6MTtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW1pdGVybGltaXQ6MTA7Ii8+PHRleHQgeD0iMTE4LjcxIiB5PSIzMy4wNjciIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTMiIHRleHRMZW5ndGg9IjQwLjQyMiIgZm9udC1mYW1pbHk9IlZlcmRhbmEiPnN0YXJ0KCk8L3RleHQ+PC9nPjwhLS1saW5rIFN0YXJ0ZWQgdG8gUnVubmluZy0tPjxnIGNsYXNzPSJsaW5rIiBkYXRhLWVudGl0eS0xPSJlbnQwMDAyIiBkYXRhLWVudGl0eS0yPSJlbnQwMDAzIiBpZD0ibG5rNiIgZGF0YS1zb3VyY2UtbGluZT0iMTAiIGRhdGEtbGluay10eXBlPSJkZXBlbmRlbmN5Ij48cGF0aCBkPSJNMjk1LjA1LDM3IEMzNDEuNzcsMzcgNDE5LjA5LDM3IDQ2Ny4zLDM3IiBzdHlsZT0ic3Ryb2tlOiMwMDA7c3Ryb2tlLXdpZHRoOjE7IiBmaWxsPSJub25lIiBpZD0iU3RhcnRlZC10by1SdW5uaW5nIi8+PHBvbHlnb24gcG9pbnRzPSI0NzIuMywzNyw0NjMuMywzMyw0NjcuMywzNyw0NjMuMyw0MSw0NzIuMywzNyIgZmlsbD0iIzAwMCIgc3R5bGU9InN0cm9rZTojMDAwO3N0cm9rZS13aWR0aDoxO3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2UtbWl0ZXJsaW1pdDoxMDsiLz48dGV4dCB4PSIzNTkuMiIgeT0iMzMuMDY3IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjEzIiB0ZXh0TGVuZ3RoPSI1MiIgZm9udC1mYW1pbHk9IlZlcmRhbmEiPuWun+ihjOmWi+WnizwvdGV4dD48L2c+PCEtLWxpbmsgUnVubmluZyB0byBGaW5pc2hlZC0tPjxnIGNsYXNzPSJsaW5rIiBkYXRhLWVudGl0eS0xPSJlbnQwMDAzIiBkYXRhLWVudGl0eS0yPSJlbnQwMDA0IiBpZD0ibG5rNyIgZGF0YS1zb3VyY2UtbGluZT0iMTEiIGRhdGEtbGluay10eXBlPSJkZXBlbmRlbmN5Ij48cGF0aCBkPSJNNTUwLjg4LDM3IEM1OTIuNTYsMzcgNjUzLjY5LDM3IDY5NS40NCwzNyIgc3R5bGU9InN0cm9rZTojMDAwO3N0cm9rZS13aWR0aDoxOyIgZmlsbD0ibm9uZSIgaWQ9IlJ1bm5pbmctdG8tRmluaXNoZWQiLz48cG9seWdvbiBwb2ludHM9IjcwMC40NCwzNyw2OTEuNDQsMzMsNjk1LjQ0LDM3LDY5MS40NCw0MSw3MDAuNDQsMzciIGZpbGw9IiMwMDAiIHN0eWxlPSJzdHJva2U6IzAwMDtzdHJva2Utd2lkdGg6MTtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW1pdGVybGltaXQ6MTA7Ii8+PHRleHQgeD0iNjExLjY4IiB5PSIzMy4wNjciIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTMiIHRleHRMZW5ndGg9IjI2IiBmb250LWZhbWlseT0iVmVyZGFuYSI+5a6M5LqGPC90ZXh0PjwvZz48P3BsYW50dW1sLXNyYyBYT3FuM2U5MDQ0TnhGU05PR1U0NUpCMG51RzFnUnJPUE8xQk9EUmszSHgyMXNqUE9zTmEwcG9FOXRpQjVpMDVqaDZSLV8zVl9KcFo3NGM1Vkk1QVltOUkxREhaQVNlUTQzRXdPajFCMmljSTRYSzR0YWJ3ak05ZjFCSWtiSTZNellhY0hwUHFmLVgtT0prVi0wc1BXa29xOFhSenFSZl9XdEZQc1Zid1Fyd2JraHhObXZteG5pSC1jVVRvRkdZWmp3aFFRTVBVV3FyNDVzT3FpdzgxMTI1NDRRckZYQnBpS19jVDdwVHptQjBrQlJtMDA/PjwvZz48L3N2Zz4=" class="uml" alt="uml diagram" title="" /></p>
 <hr />
 <h2 id="5-ipc">第5章: スレッドプールと IPC<a class="headerlink" href="#5-ipc" title="Permanent link">&para;</a></h2>
 <h3 id="_8">スレッドプールの実装<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
 <p>スレッドプールは、事前に作成したスレッドを再利用してタスクを処理します。</p>
 <div class="highlight"><pre><span></span><code><span class="ch">#!/usr/bin/env python3</span>
 
-<span class="sd">&quot;&quot;&quot;シンプルなスレッドプール実装&quot;&quot;&quot;</span>
+<span class="sd">"""シンプルなスレッドプール実装"""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">queue</span>
@@ -3749,7 +3749,7 @@ Active threads:
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">Worker</span><span class="p">(</span><span class="n">Thread</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;タスクキューからタスクを取得して実行するワーカー&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""タスクキューからタスクを取得して実行するワーカー"""</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">tasks</span><span class="p">:</span> <span class="n">queue</span><span class="o">.</span><span class="n">Queue</span><span class="p">[</span><span class="n">Task</span><span class="p">]):</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">tasks</span> <span class="o">=</span> <span class="n">tasks</span>
@@ -3765,7 +3765,7 @@ Active threads:
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">ThreadPool</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;タスクキューを消費するスレッドのプール&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""タスクキューを消費するスレッドのプール"""</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">num_threads</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">tasks</span><span class="p">:</span> <span class="n">queue</span><span class="o">.</span><span class="n">Queue</span> <span class="o">=</span> <span class="n">queue</span><span class="o">.</span><span class="n">Queue</span><span class="p">(</span><span class="n">num_threads</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">num_threads</span> <span class="o">=</span> <span class="n">num_threads</span>
@@ -3777,17 +3777,17 @@ Active threads:
             <span class="n">worker</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">submit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">func</span><span class="p">:</span> <span class="n">Callback</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;タスクをキューに追加&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""タスクをキューに追加"""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">tasks</span><span class="o">.</span><span class="n">put</span><span class="p">((</span><span class="n">func</span><span class="p">,</span> <span class="n">args</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">))</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">wait_completion</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;全タスクの完了を待機&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""全タスクの完了を待機"""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">tasks</span><span class="o">.</span><span class="n">join</span><span class="p">()</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">cpu_waster</span><span class="p">(</span><span class="n">i</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
     <span class="n">name</span> <span class="o">=</span> <span class="n">current_thread</span><span class="p">()</span><span class="o">.</span><span class="n">name</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> doing </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2"> work&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> doing </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2"> work"</span><span class="p">)</span>
     <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
 
 
@@ -3796,12 +3796,12 @@ Active threads:
     <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">20</span><span class="p">):</span>
         <span class="n">pool</span><span class="o">.</span><span class="n">submit</span><span class="p">(</span><span class="n">cpu_waster</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span>
 
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;All work requests sent&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"All work requests sent"</span><span class="p">)</span>
     <span class="n">pool</span><span class="o">.</span><span class="n">wait_completion</span><span class="p">()</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;All work completed&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"All work completed"</span><span class="p">)</span>
 
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
     <span class="n">main</span><span class="p">()</span>
 </code></pre></div>
 <h3 id="_9">標準ライブラリのスレッドプール<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
@@ -3811,15 +3811,15 @@ Active threads:
 
 <span class="k">def</span><span class="w"> </span><span class="nf">cpu_waster</span><span class="p">(</span><span class="n">i</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
     <span class="n">name</span> <span class="o">=</span> <span class="n">current_thread</span><span class="p">()</span><span class="o">.</span><span class="n">name</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> doing Task </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> doing Task </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
     <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
-    <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;Task </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2"> completed&quot;</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"Task </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2"> completed"</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
     <span class="k">with</span> <span class="n">ThreadPoolExecutor</span><span class="p">(</span>
         <span class="n">max_workers</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">cpu_count</span><span class="p">(),</span>
-        <span class="n">thread_name_prefix</span><span class="o">=</span><span class="s2">&quot;Pool_Thread&quot;</span>
+        <span class="n">thread_name_prefix</span><span class="o">=</span><span class="s2">"Pool_Thread"</span>
     <span class="p">)</span> <span class="k">as</span> <span class="n">pool</span><span class="p">:</span>
         <span class="n">tasks</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">20</span><span class="p">):</span>
@@ -3829,7 +3829,7 @@ Active threads:
             <span class="nb">print</span><span class="p">(</span><span class="n">task</span><span class="o">.</span><span class="n">result</span><span class="p">())</span>
 
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
     <span class="n">main</span><span class="p">()</span>
 </code></pre></div>
 <hr />
@@ -3837,7 +3837,7 @@ Active threads:
 <p>Part I で学んだ逐次処理版を、マルチプロセスで並列化します。</p>
 <div class="highlight"><pre><span></span><code><span class="ch">#!/usr/bin/env python3</span>
 
-<span class="sd">&quot;&quot;&quot;パスワードクラッキング（並列処理版）&quot;&quot;&quot;</span>
+<span class="sd">"""パスワードクラッキング（並列処理版）"""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
@@ -3851,15 +3851,15 @@ Active threads:
 
 <span class="k">def</span><span class="w"> </span><span class="nf">get_combinations</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">length</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">min_number</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
                      <span class="n">max_number</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">T</span><span class="o">.</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;パスワード組み合わせを生成&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""パスワード組み合わせを生成"""</span>
     <span class="n">combinations</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">max_number</span><span class="p">:</span>
         <span class="n">max_number</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">pow</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="n">length</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
 
     <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">min_number</span><span class="p">,</span> <span class="n">max_number</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
         <span class="n">str_num</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
-        <span class="n">zeros</span> <span class="o">=</span> <span class="s2">&quot;0&quot;</span> <span class="o">*</span> <span class="p">(</span><span class="n">length</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">str_num</span><span class="p">))</span>
-        <span class="n">combinations</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">((</span><span class="n">zeros</span><span class="p">,</span> <span class="n">str_num</span><span class="p">)))</span>
+        <span class="n">zeros</span> <span class="o">=</span> <span class="s2">"0"</span> <span class="o">*</span> <span class="p">(</span><span class="n">length</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">str_num</span><span class="p">))</span>
+        <span class="n">combinations</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">((</span><span class="n">zeros</span><span class="p">,</span> <span class="n">str_num</span><span class="p">)))</span>
     <span class="k">return</span> <span class="n">combinations</span>
 
 
@@ -3874,7 +3874,7 @@ Active threads:
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">get_chunks</span><span class="p">(</span><span class="n">num_ranges</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">length</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">T</span><span class="o">.</span><span class="n">Iterator</span><span class="p">[</span><span class="n">ChunkRange</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;パスワード範囲をチャンクに分割&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""パスワード範囲をチャンクに分割"""</span>
     <span class="n">max_number</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">pow</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="n">length</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
     <span class="n">chunk_starts</span> <span class="o">=</span> <span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">max_number</span> <span class="o">/</span> <span class="n">num_ranges</span> <span class="o">*</span> <span class="n">i</span><span class="p">)</span>
                     <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_ranges</span><span class="p">)]</span>
@@ -3884,8 +3884,8 @@ Active threads:
 
 <span class="k">def</span><span class="w"> </span><span class="nf">crack_chunk</span><span class="p">(</span><span class="n">crypto_hash</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">length</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
                 <span class="n">chunk_start</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">chunk_end</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">T</span><span class="o">.</span><span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="kc">None</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;チャンク内でパスワードを探索&quot;&quot;&quot;</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Processing </span><span class="si">{</span><span class="n">chunk_start</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">chunk_end</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""チャンク内でパスワードを探索"""</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Processing </span><span class="si">{</span><span class="n">chunk_start</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">chunk_end</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
     <span class="n">combinations</span> <span class="o">=</span> <span class="n">get_combinations</span><span class="p">(</span>
         <span class="n">length</span><span class="o">=</span><span class="n">length</span><span class="p">,</span> <span class="n">min_number</span><span class="o">=</span><span class="n">chunk_start</span><span class="p">,</span> <span class="n">max_number</span><span class="o">=</span><span class="n">chunk_end</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">combination</span> <span class="ow">in</span> <span class="n">combinations</span><span class="p">:</span>
@@ -3895,9 +3895,9 @@ Active threads:
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">crack_password_parallel</span><span class="p">(</span><span class="n">crypto_hash</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">length</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;複数プロセスでパスワードを解読&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""複数プロセスでパスワードを解読"""</span>
     <span class="n">num_cores</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">cpu_count</span><span class="p">()</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Processing number combinations concurrently&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Processing number combinations concurrently"</span><span class="p">)</span>
     <span class="n">start_time</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
 
     <span class="k">with</span> <span class="n">Pool</span><span class="p">()</span> <span class="k">as</span> <span class="n">pool</span><span class="p">:</span>
@@ -3908,14 +3908,14 @@ Active threads:
         <span class="n">pool</span><span class="o">.</span><span class="n">join</span><span class="p">()</span>
 
     <span class="n">result</span> <span class="o">=</span> <span class="p">[</span><span class="n">res</span> <span class="k">for</span> <span class="n">res</span> <span class="ow">in</span> <span class="n">results</span> <span class="k">if</span> <span class="n">res</span><span class="p">]</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;PASSWORD CRACKED: </span><span class="si">{</span><span class="n">result</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"PASSWORD CRACKED: </span><span class="si">{</span><span class="n">result</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
     <span class="n">process_time</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">start_time</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;PROCESS TIME: </span><span class="si">{</span><span class="n">process_time</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"PROCESS TIME: </span><span class="si">{</span><span class="n">process_time</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
     <span class="n">crypto_hash</span> <span class="o">=</span> \
-        <span class="s2">&quot;e24df920078c3dd4e7e8d2442f00e5c9ab2a231bb3918d65cc50906e49ecaef4&quot;</span>
+        <span class="s2">"e24df920078c3dd4e7e8d2442f00e5c9ab2a231bb3918d65cc50906e49ecaef4"</span>
     <span class="n">length</span> <span class="o">=</span> <span class="mi">8</span>
     <span class="n">crack_password_parallel</span><span class="p">(</span><span class="n">crypto_hash</span><span class="p">,</span> <span class="n">length</span><span class="p">)</span>
 </code></pre></div>
@@ -4047,10 +4047,10 @@ Active threads:
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "toc.integrate", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "toc.integrate", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
       

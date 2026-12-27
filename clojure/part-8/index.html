@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.3">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -53,7 +53,7 @@
     
       <link rel="stylesheet" href="../../docs/mkdocs/assets/css/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -3459,19 +3459,19 @@
 <hr />
 <h2 id="mapreduce">MapReduce パターン<a class="headerlink" href="#mapreduce" title="Permanent link">&para;</a></h2>
 <h3 id="map">Map フェーズ<a class="headerlink" href="#map" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">require</span><span class="w"> </span><span class="o">&#39;</span><span class="p">[</span><span class="nv">clojure.string</span><span class="w"> </span><span class="ss">:as</span><span class="w"> </span><span class="nv">str</span><span class="p">])</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">require</span><span class="w"> </span><span class="o">'</span><span class="p">[</span><span class="nv">clojure.string</span><span class="w"> </span><span class="ss">:as</span><span class="w"> </span><span class="nv">str</span><span class="p">])</span>
 
 <span class="p">(</span><span class="kd">defn </span><span class="nv">map-phase</span>
-<span class="w">  </span><span class="s">&quot;Map: テキストを (word, 1) ペアに変換&quot;</span>
+<span class="w">  </span><span class="s">"Map: テキストを (word, 1) ペアに変換"</span>
 <span class="w">  </span><span class="p">[</span><span class="nv">text</span><span class="p">]</span>
-<span class="w">  </span><span class="p">(</span><span class="nf">-&gt;&gt;</span><span class="w"> </span><span class="p">(</span><span class="nf">str/split</span><span class="w"> </span><span class="p">(</span><span class="nf">str/lower-case</span><span class="w"> </span><span class="nv">text</span><span class="p">)</span><span class="w"> </span><span class="o">#</span><span class="s">&quot;\s+&quot;</span><span class="p">)</span>
+<span class="w">  </span><span class="p">(</span><span class="nf">-&gt;&gt;</span><span class="w"> </span><span class="p">(</span><span class="nf">str/split</span><span class="w"> </span><span class="p">(</span><span class="nf">str/lower-case</span><span class="w"> </span><span class="nv">text</span><span class="p">)</span><span class="w"> </span><span class="o">#</span><span class="s">"\s+"</span><span class="p">)</span>
 <span class="w">       </span><span class="p">(</span><span class="nb">filter </span><span class="p">(</span><span class="nb">complement </span><span class="nv">str/blank?</span><span class="p">))</span>
 <span class="w">       </span><span class="p">(</span><span class="nb">map </span><span class="p">(</span><span class="k">fn </span><span class="p">[</span><span class="nv">word</span><span class="p">]</span><span class="w"> </span><span class="p">[</span><span class="nv">word</span><span class="w"> </span><span class="mi">1</span><span class="p">]))))</span>
 </code></pre></div>
 <hr />
 <h2 id="reduce">Reduce フェーズ<a class="headerlink" href="#reduce" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="kd">defn </span><span class="nv">reduce-phase</span>
-<span class="w">  </span><span class="s">&quot;Reduce: ペアを集約してワードカウント&quot;</span>
+<span class="w">  </span><span class="s">"Reduce: ペアを集約してワードカウント"</span>
 <span class="w">  </span><span class="p">[</span><span class="nv">pairs</span><span class="p">]</span>
 <span class="w">  </span><span class="p">(</span><span class="nb">reduce </span><span class="p">(</span><span class="k">fn </span><span class="p">[</span><span class="nv">acc</span><span class="w"> </span><span class="p">[</span><span class="nv">word</span><span class="w"> </span><span class="nv">count</span><span class="p">]]</span>
 <span class="w">            </span><span class="p">(</span><span class="nf">update</span><span class="w"> </span><span class="nv">acc</span><span class="w"> </span><span class="nv">word</span><span class="w"> </span><span class="p">(</span><span class="nf">fnil</span><span class="w"> </span><span class="nb">+ </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="nv">count</span><span class="p">))</span>
@@ -3481,14 +3481,14 @@
 <hr />
 <h2 id="_2">ワードカウント実装<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="kd">defn </span><span class="nv">count-words-sequential</span>
-<span class="w">  </span><span class="s">&quot;逐次ワードカウント&quot;</span>
+<span class="w">  </span><span class="s">"逐次ワードカウント"</span>
 <span class="w">  </span><span class="p">[</span><span class="nv">texts</span><span class="p">]</span>
 <span class="w">  </span><span class="p">(</span><span class="nf">-&gt;&gt;</span><span class="w"> </span><span class="nv">texts</span>
 <span class="w">       </span><span class="p">(</span><span class="nb">mapcat </span><span class="nv">map-phase</span><span class="p">)</span>
 <span class="w">       </span><span class="nv">reduce-phase</span><span class="p">))</span>
 
 <span class="p">(</span><span class="kd">defn </span><span class="nv">count-words-parallel</span>
-<span class="w">  </span><span class="s">&quot;並列ワードカウント (pmap による MapReduce)&quot;</span>
+<span class="w">  </span><span class="s">"並列ワードカウント (pmap による MapReduce)"</span>
 <span class="w">  </span><span class="p">[</span><span class="nv">texts</span><span class="p">]</span>
 <span class="w">  </span><span class="p">(</span><span class="k">if </span><span class="p">(</span><span class="nf">empty?</span><span class="w"> </span><span class="nv">texts</span><span class="p">)</span>
 <span class="w">    </span><span class="p">{}</span>
@@ -3500,8 +3500,8 @@
 <hr />
 <h2 id="_3">使用例<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">count-words-parallel</span>
-<span class="w">  </span><span class="p">[</span><span class="s">&quot;hello world&quot;</span><span class="w"> </span><span class="s">&quot;hello clojure&quot;</span><span class="w"> </span><span class="s">&quot;world of clojure&quot;</span><span class="p">])</span>
-<span class="c1">;; =&gt; {&quot;hello&quot; 2, &quot;world&quot; 2, &quot;clojure&quot; 2, &quot;of&quot; 1}</span>
+<span class="w">  </span><span class="p">[</span><span class="s">"hello world"</span><span class="w"> </span><span class="s">"hello clojure"</span><span class="w"> </span><span class="s">"world of clojure"</span><span class="p">])</span>
+<span class="c1">;; =&gt; {"hello" 2, "world" 2, "clojure" 2, "of" 1}</span>
 </code></pre></div>
 <hr />
 <h2 id="_4">まとめ<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
@@ -3630,10 +3630,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "toc.integrate", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "toc.integrate", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
       

@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.3">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -55,7 +55,7 @@
     
       <link rel="stylesheet" href="../../docs/mkdocs/assets/css/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -3457,7 +3457,7 @@
 <h2 id="forkjoin">Fork/Join パターン<a class="headerlink" href="#forkjoin" title="Permanent link">&para;</a></h2>
 <h3 id="votecounter">VoteCounter 実装<a class="headerlink" href="#votecounter" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="kd">defn </span><span class="nv">count-votes-sequential</span>
-<span class="w">  </span><span class="s">&quot;逐次で投票をカウント&quot;</span>
+<span class="w">  </span><span class="s">"逐次で投票をカウント"</span>
 <span class="w">  </span><span class="p">[</span><span class="nv">votes</span><span class="p">]</span>
 <span class="w">  </span><span class="p">(</span><span class="nb">reduce </span><span class="p">(</span><span class="k">fn </span><span class="p">[</span><span class="nv">acc</span><span class="w"> </span><span class="nv">vote</span><span class="p">]</span>
 <span class="w">            </span><span class="p">(</span><span class="nf">update</span><span class="w"> </span><span class="nv">acc</span><span class="w"> </span><span class="nv">vote</span><span class="w"> </span><span class="p">(</span><span class="nf">fnil</span><span class="w"> </span><span class="nb">inc </span><span class="mi">0</span><span class="p">)))</span>
@@ -3465,7 +3465,7 @@
 <span class="w">          </span><span class="nv">votes</span><span class="p">))</span>
 
 <span class="p">(</span><span class="kd">defn </span><span class="nv">merge-counts</span>
-<span class="w">  </span><span class="s">&quot;複数のカウント結果をマージ&quot;</span>
+<span class="w">  </span><span class="s">"複数のカウント結果をマージ"</span>
 <span class="w">  </span><span class="p">[</span><span class="nv">counts</span><span class="p">]</span>
 <span class="w">  </span><span class="p">(</span><span class="nb">reduce </span><span class="p">(</span><span class="k">fn </span><span class="p">[</span><span class="nv">acc</span><span class="w"> </span><span class="nv">m</span><span class="p">]</span>
 <span class="w">            </span><span class="p">(</span><span class="nb">merge-with + </span><span class="nv">acc</span><span class="w"> </span><span class="nv">m</span><span class="p">))</span>
@@ -3475,7 +3475,7 @@
 <hr />
 <h2 id="forkjoin_1">並列 Fork/Join<a class="headerlink" href="#forkjoin_1" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="kd">defn </span><span class="nv">count-votes-parallel</span>
-<span class="w">  </span><span class="s">&quot;並列で投票をカウント（Fork/Join パターン）&quot;</span>
+<span class="w">  </span><span class="s">"並列で投票をカウント（Fork/Join パターン）"</span>
 <span class="w">  </span><span class="p">[</span><span class="nv">votes</span><span class="w"> </span><span class="nv">num-workers</span><span class="p">]</span>
 <span class="w">  </span><span class="p">(</span><span class="k">if </span><span class="p">(</span><span class="nf">empty?</span><span class="w"> </span><span class="nv">votes</span><span class="p">)</span>
 <span class="w">    </span><span class="p">{}</span>
@@ -3487,10 +3487,10 @@
 <hr />
 <h2 id="pipeline">Pipeline パターン<a class="headerlink" href="#pipeline" title="Permanent link">&para;</a></h2>
 <h3 id="coreasync">core.async を使用<a class="headerlink" href="#coreasync" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">require</span><span class="w"> </span><span class="o">&#39;</span><span class="p">[</span><span class="nv">clojure.core.async</span><span class="w"> </span><span class="ss">:as</span><span class="w"> </span><span class="nv">async</span><span class="w"> </span><span class="ss">:refer</span><span class="w"> </span><span class="p">[</span><span class="nv">chan</span><span class="w"> </span><span class="nv">go</span><span class="w"> </span><span class="nv">&gt;!</span><span class="w"> </span><span class="nv">&lt;!</span><span class="w"> </span><span class="nv">&gt;!!</span><span class="w"> </span><span class="nv">&lt;!!</span><span class="p">]])</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">require</span><span class="w"> </span><span class="o">'</span><span class="p">[</span><span class="nv">clojure.core.async</span><span class="w"> </span><span class="ss">:as</span><span class="w"> </span><span class="nv">async</span><span class="w"> </span><span class="ss">:refer</span><span class="w"> </span><span class="p">[</span><span class="nv">chan</span><span class="w"> </span><span class="nv">go</span><span class="w"> </span><span class="nv">&gt;!</span><span class="w"> </span><span class="nv">&lt;!</span><span class="w"> </span><span class="nv">&gt;!!</span><span class="w"> </span><span class="nv">&lt;!!</span><span class="p">]])</span>
 
 <span class="p">(</span><span class="kd">defn </span><span class="nv">create-pipeline</span>
-<span class="w">  </span><span class="s">&quot;入力を2倍にするパイプラインを作成&quot;</span>
+<span class="w">  </span><span class="s">"入力を2倍にするパイプラインを作成"</span>
 <span class="w">  </span><span class="p">[]</span>
 <span class="w">  </span><span class="p">(</span><span class="k">let </span><span class="p">[</span><span class="nv">input</span><span class="w"> </span><span class="p">(</span><span class="nf">chan</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span>
 <span class="w">        </span><span class="nv">output</span><span class="w"> </span><span class="p">(</span><span class="nf">chan</span><span class="w"> </span><span class="mi">10</span><span class="p">)]</span>
@@ -3517,7 +3517,7 @@
 <hr />
 <h2 id="_3">チェーンパイプライン<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="kd">defn </span><span class="nv">run-chain-pipeline</span>
-<span class="w">  </span><span class="s">&quot;チェーンパイプラインを実行&quot;</span>
+<span class="w">  </span><span class="s">"チェーンパイプラインを実行"</span>
 <span class="w">  </span><span class="p">[</span><span class="nv">initial-value</span><span class="w"> </span><span class="nv">functions</span><span class="p">]</span>
 <span class="w">  </span><span class="p">(</span><span class="k">if </span><span class="p">(</span><span class="nf">empty?</span><span class="w"> </span><span class="nv">functions</span><span class="p">)</span>
 <span class="w">    </span><span class="nv">initial-value</span>
@@ -3601,10 +3601,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "toc.integrate", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "toc.integrate", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
       

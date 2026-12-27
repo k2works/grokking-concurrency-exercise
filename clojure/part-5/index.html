@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.3">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -55,7 +55,7 @@
     
       <link rel="stylesheet" href="../../docs/mkdocs/assets/css/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -3463,7 +3463,7 @@
 <h2 id="bankaccount">BankAccount 実装<a class="headerlink" href="#bankaccount" title="Permanent link">&para;</a></h2>
 <h3 id="_2">口座作成<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="kd">defn </span><span class="nv">create-account</span>
-<span class="w">  </span><span class="s">&quot;銀行口座を作成&quot;</span>
+<span class="w">  </span><span class="s">"銀行口座を作成"</span>
 <span class="w">  </span><span class="p">[</span><span class="nv">id</span><span class="w"> </span><span class="nv">initial-balance</span><span class="p">]</span>
 <span class="w">  </span><span class="p">{</span><span class="ss">:id</span><span class="w"> </span><span class="nv">id</span>
 <span class="w">   </span><span class="ss">:balance</span><span class="w"> </span><span class="p">(</span><span class="nb">ref </span><span class="nv">initial-balance</span><span class="p">)})</span>
@@ -3474,13 +3474,13 @@
 <hr />
 <h2 id="_3">入出金<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="kd">defn </span><span class="nv">deposit!</span>
-<span class="w">  </span><span class="s">&quot;入金&quot;</span>
+<span class="w">  </span><span class="s">"入金"</span>
 <span class="w">  </span><span class="p">[</span><span class="nv">account</span><span class="w"> </span><span class="nv">amount</span><span class="p">]</span>
 <span class="w">  </span><span class="p">(</span><span class="nf">dosync</span>
 <span class="w">    </span><span class="p">(</span><span class="nb">alter </span><span class="p">(</span><span class="ss">:balance</span><span class="w"> </span><span class="nv">account</span><span class="p">)</span><span class="w"> </span><span class="nb">+ </span><span class="nv">amount</span><span class="p">)))</span>
 
 <span class="p">(</span><span class="kd">defn </span><span class="nv">withdraw!</span>
-<span class="w">  </span><span class="s">&quot;出金（残高チェック付き）&quot;</span>
+<span class="w">  </span><span class="s">"出金（残高チェック付き）"</span>
 <span class="w">  </span><span class="p">[</span><span class="nv">account</span><span class="w"> </span><span class="nv">amount</span><span class="p">]</span>
 <span class="w">  </span><span class="p">(</span><span class="nf">dosync</span>
 <span class="w">    </span><span class="p">(</span><span class="k">if </span><span class="p">(</span><span class="nb">&gt;= </span><span class="o">@</span><span class="p">(</span><span class="ss">:balance</span><span class="w"> </span><span class="nv">account</span><span class="p">)</span><span class="w"> </span><span class="nv">amount</span><span class="p">)</span>
@@ -3492,7 +3492,7 @@
 <hr />
 <h2 id="_4">振込（デッドロックフリー）<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="kd">defn </span><span class="nv">transfer!</span>
-<span class="w">  </span><span class="s">&quot;振込（STM によるデッドロックフリー）&quot;</span>
+<span class="w">  </span><span class="s">"振込（STM によるデッドロックフリー）"</span>
 <span class="w">  </span><span class="p">[</span><span class="nv">from</span><span class="w"> </span><span class="nv">to</span><span class="w"> </span><span class="nv">amount</span><span class="p">]</span>
 <span class="w">  </span><span class="p">(</span><span class="nf">dosync</span>
 <span class="w">    </span><span class="p">(</span><span class="k">if </span><span class="p">(</span><span class="nb">&gt;= </span><span class="o">@</span><span class="p">(</span><span class="ss">:balance</span><span class="w"> </span><span class="nv">from</span><span class="p">)</span><span class="w"> </span><span class="nv">amount</span><span class="p">)</span>
@@ -3608,10 +3608,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "toc.integrate", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "toc.integrate", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
       

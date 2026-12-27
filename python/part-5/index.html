@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.3">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -55,7 +55,7 @@
     
       <link rel="stylesheet" href="../../docs/mkdocs/assets/css/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -3582,14 +3582,14 @@
 <h3 id="_3">銀行口座の例（問題あり）<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="ch">#!/usr/bin/env python3</span>
 
-<span class="sd">&quot;&quot;&quot;レースコンディションが発生する銀行口座&quot;&quot;&quot;</span>
+<span class="sd">"""レースコンディションが発生する銀行口座"""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">threading</span><span class="w"> </span><span class="kn">import</span> <span class="n">Thread</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">UnsyncedBankAccount</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;同期なしの銀行口座（危険）&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""同期なしの銀行口座（危険）"""</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">balance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">0</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">balance</span> <span class="o">=</span> <span class="n">balance</span>
@@ -3607,7 +3607,7 @@
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">ATM</span><span class="p">(</span><span class="n">Thread</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;ATMスレッド&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""ATMスレッド"""</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">bank_account</span><span class="p">):</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -3619,7 +3619,7 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">bank_account</span><span class="o">.</span><span class="n">withdraw</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
 
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
     <span class="n">account</span> <span class="o">=</span> <span class="n">UnsyncedBankAccount</span><span class="p">(</span><span class="n">balance</span><span class="o">=</span><span class="mi">1000</span><span class="p">)</span>
 
     <span class="n">atms</span> <span class="o">=</span> <span class="p">[</span><span class="n">ATM</span><span class="p">(</span><span class="n">account</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">)]</span>
@@ -3629,14 +3629,14 @@
         <span class="n">atm</span><span class="o">.</span><span class="n">join</span><span class="p">()</span>
 
     <span class="c1"># 期待: 1000、実際: 予測不能</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Final balance: </span><span class="si">{</span><span class="n">account</span><span class="o">.</span><span class="n">balance</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Final balance: </span><span class="si">{</span><span class="n">account</span><span class="o">.</span><span class="n">balance</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="lock">解決策: Lock を使用<a class="headerlink" href="#lock" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">threading</span><span class="w"> </span><span class="kn">import</span> <span class="n">Lock</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">SyncedBankAccount</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Lock で同期した銀行口座&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Lock で同期した銀行口座"""</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">balance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">0</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">balance</span> <span class="o">=</span> <span class="n">balance</span>
@@ -3660,7 +3660,7 @@
 <h3 id="_4">駐車場の例<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="ch">#!/usr/bin/env python3</span>
 
-<span class="sd">&quot;&quot;&quot;セマフォによる駐車場の実装&quot;&quot;&quot;</span>
+<span class="sd">"""セマフォによる駐車場の実装"""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
@@ -3671,7 +3671,7 @@
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">Garage</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;駐車場&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""駐車場"""</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">semaphore</span> <span class="o">=</span> <span class="n">Semaphore</span><span class="p">(</span><span class="n">TOTAL_SPOTS</span><span class="p">)</span>
@@ -3679,17 +3679,17 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">parked_cars</span><span class="p">:</span> <span class="n">T</span><span class="o">.</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">enter</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">car_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;駐車場に入る&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""駐車場に入る"""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">semaphore</span><span class="o">.</span><span class="n">acquire</span><span class="p">()</span>  <span class="c1"># スペースを確保</span>
         <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">cars_lock</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">parked_cars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">car_name</span><span class="p">)</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">car_name</span><span class="si">}</span><span class="s2"> parked&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">car_name</span><span class="si">}</span><span class="s2"> parked"</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">exit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">car_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;駐車場を出る&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""駐車場を出る"""</span>
         <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">cars_lock</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">parked_cars</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">car_name</span><span class="p">)</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">car_name</span><span class="si">}</span><span class="s2"> leaving&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">car_name</span><span class="si">}</span><span class="s2"> leaving"</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">semaphore</span><span class="o">.</span><span class="n">release</span><span class="p">()</span>  <span class="c1"># スペースを解放</span>
 
 
@@ -3699,12 +3699,12 @@
     <span class="n">garage</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="n">car_name</span><span class="p">)</span>
 
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
     <span class="n">garage</span> <span class="o">=</span> <span class="n">Garage</span><span class="p">()</span>
     <span class="n">threads</span> <span class="o">=</span> <span class="p">[]</span>
 
     <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">):</span>
-        <span class="n">t</span> <span class="o">=</span> <span class="n">Thread</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="n">park_car</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="p">(</span><span class="n">garage</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;Car #</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">))</span>
+        <span class="n">t</span> <span class="o">=</span> <span class="n">Thread</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="n">park_car</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="p">(</span><span class="n">garage</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"Car #</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span><span class="p">))</span>
         <span class="n">threads</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
         <span class="n">t</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
 
@@ -3718,7 +3718,7 @@
 <h3 id="_6">食事する哲学者問題<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="ch">#!/usr/bin/env python3</span>
 
-<span class="sd">&quot;&quot;&quot;デッドロックが発生する哲学者問題&quot;&quot;&quot;</span>
+<span class="sd">"""デッドロックが発生する哲学者問題"""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">threading</span><span class="w"> </span><span class="kn">import</span> <span class="n">Thread</span><span class="p">,</span> <span class="n">Lock</span>
@@ -3727,7 +3727,7 @@
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">LockWithName</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;名前付きLock&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""名前付きLock"""</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">lock</span> <span class="o">=</span> <span class="n">Lock</span><span class="p">()</span>
@@ -3752,27 +3752,27 @@
         <span class="k">while</span> <span class="n">dumplings</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
             <span class="c1"># 左の箸を取る</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">left_chopstick</span><span class="o">.</span><span class="n">acquire</span><span class="p">()</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">left_chopstick</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> grabbed by </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">left_chopstick</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> grabbed by </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
             <span class="c1"># 右の箸を取ろうとする（デッドロックの原因）</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">right_chopstick</span><span class="o">.</span><span class="n">acquire</span><span class="p">()</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">right_chopstick</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> grabbed by </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">right_chopstick</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> grabbed by </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
             <span class="n">dumplings</span> <span class="o">-=</span> <span class="mi">1</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> eats. Left: </span><span class="si">{</span><span class="n">dumplings</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> eats. Left: </span><span class="si">{</span><span class="n">dumplings</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
             <span class="bp">self</span><span class="o">.</span><span class="n">right_chopstick</span><span class="o">.</span><span class="n">release</span><span class="p">()</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">left_chopstick</span><span class="o">.</span><span class="n">release</span><span class="p">()</span>
             <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.1</span><span class="p">)</span>
 
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
-    <span class="n">chopstick_a</span> <span class="o">=</span> <span class="n">LockWithName</span><span class="p">(</span><span class="s2">&quot;chopstick_a&quot;</span><span class="p">)</span>
-    <span class="n">chopstick_b</span> <span class="o">=</span> <span class="n">LockWithName</span><span class="p">(</span><span class="s2">&quot;chopstick_b&quot;</span><span class="p">)</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">chopstick_a</span> <span class="o">=</span> <span class="n">LockWithName</span><span class="p">(</span><span class="s2">"chopstick_a"</span><span class="p">)</span>
+    <span class="n">chopstick_b</span> <span class="o">=</span> <span class="n">LockWithName</span><span class="p">(</span><span class="s2">"chopstick_b"</span><span class="p">)</span>
 
     <span class="c1"># 両方の哲学者が異なる順序で箸を取る → デッドロック</span>
-    <span class="n">p1</span> <span class="o">=</span> <span class="n">Philosopher</span><span class="p">(</span><span class="s2">&quot;Philosopher #1&quot;</span><span class="p">,</span> <span class="n">chopstick_a</span><span class="p">,</span> <span class="n">chopstick_b</span><span class="p">)</span>
-    <span class="n">p2</span> <span class="o">=</span> <span class="n">Philosopher</span><span class="p">(</span><span class="s2">&quot;Philosopher #2&quot;</span><span class="p">,</span> <span class="n">chopstick_b</span><span class="p">,</span> <span class="n">chopstick_a</span><span class="p">)</span>
+    <span class="n">p1</span> <span class="o">=</span> <span class="n">Philosopher</span><span class="p">(</span><span class="s2">"Philosopher #1"</span><span class="p">,</span> <span class="n">chopstick_a</span><span class="p">,</span> <span class="n">chopstick_b</span><span class="p">)</span>
+    <span class="n">p2</span> <span class="o">=</span> <span class="n">Philosopher</span><span class="p">(</span><span class="s2">"Philosopher #2"</span><span class="p">,</span> <span class="n">chopstick_b</span><span class="p">,</span> <span class="n">chopstick_a</span><span class="p">)</span>
 
     <span class="n">p1</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
     <span class="n">p2</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
@@ -3785,17 +3785,17 @@
 <li><strong>循環待ち</strong> - 循環的な待ち関係が存在</li>
 </ol>
 <h3 id="1">解決策1: リソース順序付け<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
-    <span class="n">chopstick_a</span> <span class="o">=</span> <span class="n">LockWithName</span><span class="p">(</span><span class="s2">&quot;chopstick_a&quot;</span><span class="p">)</span>
-    <span class="n">chopstick_b</span> <span class="o">=</span> <span class="n">LockWithName</span><span class="p">(</span><span class="s2">&quot;chopstick_b&quot;</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">chopstick_a</span> <span class="o">=</span> <span class="n">LockWithName</span><span class="p">(</span><span class="s2">"chopstick_a"</span><span class="p">)</span>
+    <span class="n">chopstick_b</span> <span class="o">=</span> <span class="n">LockWithName</span><span class="p">(</span><span class="s2">"chopstick_b"</span><span class="p">)</span>
 
     <span class="c1"># 両方の哲学者が同じ順序で箸を取る</span>
-    <span class="n">p1</span> <span class="o">=</span> <span class="n">Philosopher</span><span class="p">(</span><span class="s2">&quot;Philosopher #1&quot;</span><span class="p">,</span> <span class="n">chopstick_a</span><span class="p">,</span> <span class="n">chopstick_b</span><span class="p">)</span>
-    <span class="n">p2</span> <span class="o">=</span> <span class="n">Philosopher</span><span class="p">(</span><span class="s2">&quot;Philosopher #2&quot;</span><span class="p">,</span> <span class="n">chopstick_a</span><span class="p">,</span> <span class="n">chopstick_b</span><span class="p">)</span>
+    <span class="n">p1</span> <span class="o">=</span> <span class="n">Philosopher</span><span class="p">(</span><span class="s2">"Philosopher #1"</span><span class="p">,</span> <span class="n">chopstick_a</span><span class="p">,</span> <span class="n">chopstick_b</span><span class="p">)</span>
+    <span class="n">p2</span> <span class="o">=</span> <span class="n">Philosopher</span><span class="p">(</span><span class="s2">"Philosopher #2"</span><span class="p">,</span> <span class="n">chopstick_a</span><span class="p">,</span> <span class="n">chopstick_b</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="2">解決策2: 仲裁者パターン<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Waiter</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;仲裁者&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""仲裁者"""</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">mutex</span> <span class="o">=</span> <span class="n">Lock</span><span class="p">()</span>
 
@@ -3927,10 +3927,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "toc.integrate", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "toc.integrate", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
       
