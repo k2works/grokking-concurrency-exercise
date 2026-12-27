@@ -19,9 +19,9 @@ Python、Java、C#、Scala、F#、Rust、Haskell、Clojure で学ぶ並行処理
 | Python | 動的型付け、シンプル | - | threading, multiprocessing, asyncio |
 | Java | JVM、エンタープライズ | 36 | ExecutorService, CompletableFuture |
 | C# | .NET、モダン構文 | 36 | Task, async/await, TPL |
-| Scala | 関数型+オブジェクト指向 | 35 | Future, Akka Actor |
+| Scala | 関数型+オブジェクト指向 | 50 | Future, Akka Actor |
 | F# | .NET 関数型 | 35 | Async, MailboxProcessor |
-| Rust | メモリ安全、ゼロコスト | 36 | std::thread, Rayon, tokio |
+| Rust | メモリ安全、ゼロコスト | 52 | std::thread, Rayon, tokio |
 | Haskell | 純粋関数型 | 36 | STM, async, forkIO |
 | Clojure | Lisp 系、JVM | 45 | atom, ref/STM, core.async |
 
