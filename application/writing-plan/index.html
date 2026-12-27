@@ -3465,7 +3465,7 @@
 </tr>
 </tbody>
 </table>
-<p>Scala 版と Rust 版は <code>[^\p{L}\p{N}_]+</code> を使います。ファイルは Python 版と同じく ISO-8859-1 として読みます。</p>
+<p>Scala 版は <code>[^\p{L}\p{N}_]+</code> を使います。Rust 版は、同じ結果になる標準ライブラリの <code>char::is_alphanumeric</code> を使います。ファイルは Python 版と同じく ISO-8859-1 として読みます。</p>
 <h3 id="_7">行列乗算の計測値<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
 <p>付属の <code>time_matmuls.py</code> による 1 回の計測です。同スクリプトは <code>range(1, size)</code> を使うため、実際の一辺は size - 1 です。</p>
 <table>
@@ -3587,7 +3587,7 @@
 <tr>
 <td>行列の共有</td>
 <td>プロセスへコピー</td>
-<td>不変データを共有</td>
+<td><code>IArray</code>（不変配列）を共有</td>
 <td><code>&amp;</code> 参照で共有</td>
 </tr>
 <tr>
@@ -3619,13 +3619,13 @@
 <h3 id="python">Python 版と揃える点・変える点<a class="headerlink" href="#python" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>揃える</strong>: メッセージ形式（<code>command:json</code> + <code>EOF</code>）、4 状態の遷移、Combine の実行、Reduce は 1 タスク、中間結果は JSON ファイル。</li>
-<li><strong>変える</strong>: 分割受信に対応した読み取りにする。<code>temp</code> フォルダは起動時に作る。</li>
+<li><strong>変える</strong>: 分割受信に対応した読み取りにする。<code>temp</code> フォルダは起動時に作る。Reduce の実行中に接続したワーカーには Reduce を重ねて割り当てず、切断を指示する。</li>
 <li><strong>扱わない</strong>: 落ちたワーカーのタスクの再割り当て。限界として Part III で説明する。</li>
 </ul>
 <h3 id="_10">追加する依存<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Scala: <code>upickle</code>（JSON）</li>
-<li>Rust: <code>serde_json</code>（JSON）、<code>regex</code>（単語分割）</li>
+<li>Rust: <code>serde_json</code>（JSON）</li>
 </ul>
 <h3 id="_11">テスト<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
 <p>TDD で進め、次を両言語に用意します。既存の CI（<code>sbt test</code>、<code>cargo test</code>）で実行されます。</p>
@@ -3817,15 +3817,15 @@ radar-beta
 <tbody>
 <tr>
 <td>執筆計画</td>
-<td>レビュー待ち</td>
+<td>完了</td>
 </tr>
 <tr>
 <td>Rust 版の実装</td>
-<td>未着手</td>
+<td>レビュー待ち</td>
 </tr>
 <tr>
 <td>Scala 版の実装</td>
-<td>未着手</td>
+<td>レビュー待ち</td>
 </tr>
 <tr>
 <td>計測と採点</td>
