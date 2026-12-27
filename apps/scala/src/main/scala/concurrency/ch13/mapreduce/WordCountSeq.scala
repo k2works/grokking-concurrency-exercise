@@ -3,6 +3,7 @@ package concurrency.ch13.mapreduce
 import java.nio.charset.StandardCharsets
 import java.nio.file.{Files, Path}
 import java.util.Locale
+import scala.collection.mutable
 import scala.jdk.CollectionConverters.*
 import scala.util.Using
 
@@ -16,7 +17,13 @@ object WordCountSeq:
 
   /** Count the words of all files, one file after another */
   def wordCount(files: Seq[Path]): Occurrences =
-    files.iterator.flatMap(file => words(readLatin1(file))).toSeq.groupMapReduce(identity)(_ => 1)(_ + _)
+    sumCounts(files.iterator.flatMap(file => words(readLatin1(file))).map(_ -> 1))
+
+  /** Add up the counts of each word without keeping all pairs in memory */
+  def sumCounts(pairs: Iterator[(String, Int)]): Occurrences =
+    val counts = mutable.HashMap.empty[String, Int]
+    for (word, count) <- pairs do counts(word) = counts.getOrElse(word, 0) + count
+    counts.toMap
 
   /** Split a text into lower-case words */
   def words(text: String): Array[String] =
@@ -29,3 +36,8 @@ object WordCountSeq:
   def textFiles(dir: Path): Vector[Path] =
     Using.resource(Files.list(dir)): paths =>
       paths.iterator.asScala.filter(_.toString.endsWith(".txt")).toVector.sorted
+
+/** Usage: sbt "runMain concurrency.ch13.mapreduce.wordCountSeq <input directory>" */
+@main def wordCountSeq(inputDir: String): Unit =
+  val counts = WordCountSeq.wordCount(WordCountSeq.textFiles(Path.of(inputDir)))
+  println(s"${counts.values.sum} words, ${counts.size} unique")

@@ -1,0 +1,6 @@
+language,size,sequential_s,concurrent_s
+scala,32,0.000029,0.000094
+scala,64,0.000123,0.000129
+scala,128,0.001139,0.000778
+scala,256,0.011379,0.005887
+scala,512,0.227396,0.072345

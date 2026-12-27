@@ -29,6 +29,19 @@ Python、Java、C#、Scala、F#、Rust、Haskell、Clojure で学ぶ並行処理
 
 ---
 
+## 並行処理アプリケーションを作成する
+
+行列の乗算と分散ワードカウントを Python・Scala・Rust で設計・実装し、計測結果をもとに総合評価します。単独で読める記事です。
+
+| Part | トピック | 内容 |
+|------|----------|------|
+| I | [設計](application/part-1.md) | Foster の方法論 |
+| II | [行列の乗算](application/part-2.md) | 行ごとの並列化と損益分岐点 |
+| III | [分散ワードカウント](application/part-3.md) | プロトコル、スケジューラ、サーバー、ワーカー |
+| IV | [総合評価](application/part-4.md) | 採点とレーダーチャート |
+
+---
+
 ## 言語別学習ガイド
 
 | 言語 | 特徴 | 主要な並行処理機能 |

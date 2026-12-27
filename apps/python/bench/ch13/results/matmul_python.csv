@@ -1,0 +1,6 @@
+language,size,sequential_s,concurrent_s
+python,32,0.002101,0.006374
+python,64,0.011429,0.012589
+python,128,0.144678,0.048542
+python,256,0.714371,0.291340
+python,512,6.686173,1.684842
