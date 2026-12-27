@@ -52,7 +52,7 @@ object Worker:
 
   /** Reduce: merge the intermediate files into one result */
   def reduceFn(files: Iterable[Path]): Occurrences =
-    files.iterator.flatMap(readOccurrences).toSeq.groupMapReduce(_._1)(_._2)(_ + _)
+    WordCountSeq.sumCounts(files.iterator.flatMap(readOccurrences))
 
   def readOccurrences(file: Path): Occurrences =
     upickle.default.read[Map[String, Int]](Files.readString(file))

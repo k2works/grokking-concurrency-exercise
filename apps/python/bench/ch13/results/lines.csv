@@ -1,0 +1,7 @@
+problem,language,lines
+matmul,python,74
+matmul,scala,32
+matmul,rust,46
+wordcount,python,232
+wordcount,scala,210
+wordcount,rust,383
